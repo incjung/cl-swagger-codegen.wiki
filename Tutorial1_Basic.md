@@ -29,21 +29,25 @@ This is a sample server Petstore server. You can find out more about Swagger at 
 To update a pet in the store with form data:
 
 on you colsole
-> curl -X POST "http://petstore.swagger.io/v2/pet" -H "accept: application/xml" -H "Content-Type: application/json" -d "{ \"id\": 0, \"category\": { \"id\": 0, \"name\": \"string\" }, \"name\": \"doggie\", \"photoUrls\": [ \"string\" ], \"tags\": [ { \"id\": 0, \"name\": \"string\" } ], \"status\": \"available\"}"
+```
+curl -X POST "http://petstore.swagger.io/v2/pet" -H "accept: application/xml" -H "Content-Type: application/json" -d "{ \"id\": 0, \"category\": { \"id\": 0, \"name\": \"string\" }, \"name\": \"doggie\", \"photoUrls\": [ \"string\" ], \"tags\": [ { \"id\": 0, \"name\": \"string\" } ], \"status\": \"available\"}"
+```
 
 OUTPUT is : 
-> <?xml version="1.0" encoding="UTF-8" standalone="yes"?><Pet><category><id>0</id><name>string</name></category><id>11223345524</id><name>doggie</name><photoUrls><photoUrl>string</photoUrl></photoUrls><status>available</status><tags><tag><id>0</id><name>string</name></tag></tags></Pet>incjjung@ijung-M" -H "Content-Type: application/json" -d "{ \"id\": 0, \"category\": { \"id\": 0, \"name\": \"string\" }, \"name\": \"doggie\", \"photoUrls\": [ \"string\" ], \"tags\": [ { \"id\": 0, \"name\": \"string\" } ], \"status\": \"available\"}"
+```
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Pet><category><id>0</id><name>string</name></category><id>11223345524</id><name>doggie</name><photoUrls><photoUrl>string</photoUrl></photoUrls><status>available</status><tags><tag><id>0</id><name>string</name></tag></tags></Pet>incjjung@ijung-M" -H "Content-Type: application/json" -d "{ \"id\": 0, \"category\": { \"id\": 0, \"name\": \"string\" }, \"name\": \"doggie\", \"photoUrls\": [ \"string\" ], \"tags\": [ { \"id\": 0, \"name\": \"string\" } ], \"status\": \"available\"}"
+```
 
 You can see the swagger working. 
 
 ## Start to make a CL swagger client from cl-swagger-codegen
 From now, let's make a CL client stub from our cl-swagger-codegen. 
-
-> (defpackage swagger.test
->   (:use cl oauth2 cl-swagger))
-> (in-package swagger.test)
-> (generate-client "http://petstore.swagger.io/v2/swagger.json" #p"./example/pet-api-client.lisp")
-
+```
+(defpackage swagger.test
+  (:use cl oauth2 cl-swagger))
+(in-package swagger.test)
+(generate-client "http://petstore.swagger.io/v2/swagger.json" #p"./example/pet-api-client.lisp")
+```
 **generate-client** will create a client stub for swagger REST apis.
 Can you fiind the **pet-api-client.lisp** in the location of ./example/pet-api-client.lisp?
 
@@ -53,19 +57,21 @@ Please load the **pet-api-client.lisp**. You should find a various of methods to
 
 To add new pet to the online store, use `POST-PET`. We are using `cl-json` (https://common-lisp.net/project/cl-json/) to edit json structure. 
 
-> (post-pet 
->  :content (cl-json:encode-json-to-string '((id . 0)
->                                            (:category . ((:id . 0) (:name . "string")))
->                                            (:name . "doggie")
->                                            ("photoUrls" . #("string"))
->                                            (:tags . (((:id . 0)
->                                                       (:name . "string"))))
->                                            (:status . "available"))))
+```
+(post-pet 
+ :content (cl-json:encode-json-to-string '((id . 0)
+                                           (:category . ((:id . 0) (:name . "string")))
+                                           (:name . "doggie")
+                                           ("photoUrls" . #("string"))
+                                           (:tags . (((:id . 0)
+                                                      (:name . "string"))))
+                                           (:status . "available"))))
+```
 
 To get a single pet:
-
-> (get-pet "/pet/0")
-
+```
+(get-pet "/pet/0")
+```
 That's it. 
 
 Please let me know if you have any issues. Thank you
